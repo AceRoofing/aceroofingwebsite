@@ -11,7 +11,7 @@
 const FORM_ENDPOINT = "https://api.web3forms.com/submit";
 const FORM_ACCESS_KEY = "42dbcec6-908f-4823-b6cf-9a6bb407781d";
 
-const PHONE_DISPLAY = "(956) 534-2911";
+const PHONE_DISPLAY = "(214) 885-6849";
 
 document.addEventListener("DOMContentLoaded", () => {
   /* Mobile navigation ---------------------------------------------------- */

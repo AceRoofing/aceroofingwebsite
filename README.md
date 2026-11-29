@@ -14,11 +14,15 @@ Static rebuild of [aceroofingtx.com](https://www.aceroofingtx.com/). It is plain
 | `/our-services/residential-roofing/roof-repair/` | `…/roof-repair/index.html` |
 | `/our-services/residential-roofing/roof-restoration/` | `…/roof-restoration/index.html` |
 | `/our-services/residential-roofing/storm-damage-repair/` | `…/storm-damage-repair/index.html` |
-| `/our-services/commercial-roofing/` | `our-services/commercial-roofing/index.html` |
+| `/our-services/roof-maintenance/` | `our-services/roof-maintenance/index.html` |
+| `/our-services/gutters/` | `our-services/gutters/index.html` |
+| `/our-services/window-screens-cleaning/` | `our-services/window-screens-cleaning/index.html` |
+| `/our-services/painting-staining/` | `our-services/painting-staining/index.html` |
+| `/service-areas/<city>/` | 19 city pages (list in `PRIORITY_AREAS` in `tools/build.py`) |
 | `/gallery/` | `gallery/index.html` |
 | `/contact/` | `contact/index.html` |
 
-The URLs match the current site, so existing Google rankings and links carry over.
+Business details (name, phone, hours, credentials, service areas) are constants at the top of `tools/build.py`. `/our-services/commercial-roofing/` now redirects to `/our-services/`. The URLs match the current site, so existing Google rankings and links carry over.
 
 Shared files:
 
