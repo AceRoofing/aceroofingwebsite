@@ -717,16 +717,20 @@ fieldset.field legend {
   right: 0;
   bottom: 0;
   z-index: 200;
-  background: var(--gold);
-  color: var(--black);
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.2);
+}
+.mobile-call a {
+  flex: 1;
   text-align: center;
-  padding: 14px;
+  padding: 14px 8px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.2);
+  background: var(--gold);
+  color: var(--black);
 }
+.mobile-call a + a { background: var(--black); color: var(--gold); }
 
 /* 404 -------------------------------------------------------------------- */
 .not-found { text-align: center; padding: 140px 0; }
@@ -777,6 +781,8 @@ fieldset.field legend {
     padding: 4px 0 10px 12px;
   }
   .has-dropdown.open > .dropdown { display: block; }
+  .nav__list, .nav__list > li, .dropdown { min-width: 0; max-width: 100%; }
+  .nav__link, .dropdown a { white-space: normal; }
   .has-dropdown:hover > .dropdown { display: none; }
   .has-dropdown.open:hover > .dropdown { display: block; }
   .header-call { display: inline-flex; margin-top: 24px; }
@@ -785,10 +791,11 @@ fieldset.field legend {
   .split,
   .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
+  .benefits--3 { grid-template-columns: repeat(2, 1fr); }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .footer-main { grid-template-columns: 1fr 1fr; }
   .topbar__msg { display: none; }
-  .mobile-call { display: block; }
+  .mobile-call { display: flex; }
   body { padding-bottom: 54px; }
 }
 
@@ -798,6 +805,7 @@ fieldset.field legend {
   .cards--2,
   .testimonials,
   .benefits,
+  .benefits--3,
   .principles,
   .gallery--3 { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
@@ -889,3 +897,58 @@ fieldset.field legend {
 .prose ol li { margin-bottom: 0.6em; }
 .footer-bottom a { text-decoration: none; }
 .footer-bottom a:hover { color: var(--gold); }
+
+
+/* Business info additions (Nov 2026) ------------------------------------- */
+.benefits--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .benefits--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .benefits--3 { grid-template-columns: 1fr; } }
+.creds { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cred {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  padding: 12px 16px;
+  border: 2px solid var(--black);
+  border-radius: var(--radius);
+  background: var(--white);
+  text-align: center;
+  line-height: 1.2;
+}
+.cred strong { font-family: var(--font-head); font-size: 1.15rem; color: var(--black); }
+.cred span { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: #444; }
+.hours { list-style: none; padding: 0; margin: 14px 0 0; }
+.hours li { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.hours__note { color: var(--gold); font-weight: 600; display: block !important; margin-top: 6px; }
+.contact-info .hours { margin-top: 2px; }
+.footer-main .hours { font-size: 0.9rem; }
+.footer-reviews, .review-links { font-size: 0.9rem; margin-top: 14px; }
+.footer-reviews a, .section--dark .review-links a { color: var(--gold); text-decoration: none; font-weight: 600; }
+.review-links a { color: var(--gold-text); font-weight: 600; }
+.contact-info .review-links a { color: var(--gold); }
+.checklist { list-style: none; padding: 0; margin: 18px 0 24px; }
+.checklist li { position: relative; padding-left: 32px; margin-bottom: 10px; }
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' fill='%23000'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.fine-print { font-size: 0.82rem; color: #555; text-align: center; max-width: 760px; margin: 24px auto 0; }
+.hero__sms { margin-top: 16px; }
+.hero__sms a { color: var(--gold); font-weight: 600; }
+.cta-band__sms { width: 100%; margin: 0; font-weight: 600; }
+.cta-band__sms a { color: var(--black); }
+.areas-also { font-size: 0.95rem; color: #444; }
+.section-title p { max-width: 760px; margin: 10px auto 0; }
+@media (max-width: 640px) {
+  .cred { min-width: 0; flex: 0 0 calc(50% - 8px); padding: 10px 8px; }
+  .footer-badges .badges { gap: 20px; }
+}
+.footer-badges .creds { width: 100%; padding-bottom: 8px; }
