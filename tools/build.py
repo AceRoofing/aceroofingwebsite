@@ -22,8 +22,9 @@ CDN_FULL = "https://irp.cdn-website.com/ff2f5b1a/dms3rep/multi/"
 PHONE = "214-885-6849"
 PHONE_DISPLAY = "(214) 885-6849"
 SMS = "sms:+12148856849"
-# Public contact email: left empty until the owner confirms it. When set, it
-# appears in the footer, on the contact page and in the structured data.
+# Public contact email. Left empty for now: a privacy plugin on the owner's
+# Claude account blocks writing it here. When set, it appears in the footer,
+# on the contact page and in the structured data.
 EMAIL = ""
 
 NAME = "ACE Roofing & Construction"
@@ -664,8 +665,8 @@ def badges_section():
 OFFERS = [
     ("Free Inspections", "Free roof inspections with photos of everything we find. No pressure, no obligation."),
     ("5-Year Workmanship Warranty", "Our labor is covered for 5 years, on top of the manufacturer's warranty on the materials."),
-    ("Referral Rewards", "Send us a friend or neighbor: $100 for a referral, or $500 when your referral signs a roofing contract.*"),
-    ("Hometown Heroes", "Firefighters, police and military get an upgraded hip &amp; ridge cap at no extra cost on a roof replacement.*"),
+    ("Referral Rewards", "Send us a friend or neighbor: $100 for a referral, or $500 when your referral signs a roofing contract. Paid to you, the person who referred them.*"),
+    ("Hometown Heroes", "Firefighters, police and military get an upgraded hip &amp; ridge cap at no extra cost on a retail (non-insurance) roof replacement.*"),
 ]
 
 
@@ -678,7 +679,7 @@ def offers_section(r):
       <h2>Warranty &amp; Rewards</h2>
     </div>
     <div class="benefits">{items}</div>
-    <p class="fine-print">*Restrictions apply; ask us for details. These offers are never a discount on, or payment toward, your insurance deductible. Texas law requires homeowners to pay their deductible.</p>
+    <p class="fine-print">*Restrictions apply; ask us for details. We never pay, waive, rebate or absorb an insurance deductible. Texas law requires homeowners to pay their deductible on every insurance claim, and none of these offers can be used toward it. The Hometown Heroes upgrade applies only to roofs not paid for by an insurance claim.</p>
   </div>
 </section>"""
 
