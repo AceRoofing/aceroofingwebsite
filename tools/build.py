@@ -85,8 +85,10 @@ def rimg(url, alt, sizes="100vw", cls="", w=1200, h=800, lazy=True, priority=Fal
 LOGO = img("PNG-High-Res-533a3d51-1920w.png")
 LOGO_WHITE = img("PNG-White-High-Res-595w.png")
 FAVICON = img("icon-black-house-115h.png")
-SPADE_BLACK = img("icon-black-124h.png")
+# All spade dividers use the gold spade (owner request, Dec 2026). The old black
+# spade file was icon-black-124h.png.
 SPADE_GOLD = img("icon-black-house-115h.png")
+SPADE_BLACK = SPADE_GOLD
 SPADES_ROW = img("Testimonials-2-243w.png")
 OG_IMAGE = img("social+networks+image-1920w.jpg")
 
@@ -111,7 +113,9 @@ IMG_INSURANCE = img("insurance+claim-1920w.webp")
 IMG_REPAIR = img("Roof+Repairs-1920w.jpg")
 IMG_STORM = img("storm+damage+repair-1920w.jpg")
 IMG_COMMERCIAL = img("commercial-roofing-1920w.jpg")
-IMG_GUTTER = img("04-ee4676b9-1920w.jpg")
+# Do not use 04-ee4676b9 (photo of a former partner who must not appear on the
+# site, owner request Dec 2026).
+IMG_GUTTER = img("Screenshot+2023-10-25+9.18.20+AM-1920w.png")
 
 GALLERY = [
     ("08", "jpg", "Brick home with a steep new roof completed by ACE Roofing in Dallas-Fort Worth"),
@@ -799,7 +803,7 @@ def home_body(r):
       </div>
     </div>
     <div class="prose">
-      <img src="{SPADE_BLACK}" alt="" width="60" height="62" style="margin-bottom:14px">
+      <img src="{SPADE_GOLD}" alt="" width="60" height="62" style="width:60px;height:auto;margin-bottom:14px">
       <h2>Why ACE?</h2>
       {paras(
         "ACE Roofing & Construction is a family-owned and family-run roofing company in Denton County. When you call ACE, you talk to us, not a call center.",
