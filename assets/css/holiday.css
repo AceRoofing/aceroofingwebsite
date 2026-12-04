@@ -51,7 +51,7 @@
 .holiday .form-card h2,.holiday .form-card h3{margin-top:10px}
 
 /* Call-to-action band keeps its gold; only the wording changes */
-.holiday .cta-band h2{font-family:var(--font-script);font-weight:400;color:#7a0a1d;font-size:clamp(2.3rem,4.4vw,3.3rem);line-height:1.15;word-spacing:.15em;max-width:760px}
+.holiday .cta-band h2{font-family:var(--font-script);font-weight:400;color:#7a0a1d;font-size:clamp(2.3rem,4.4vw,3.3rem);line-height:1.15;word-spacing:.15em;max-width:760px;text-wrap:balance}
 .cta-band__sub{margin:8px 0 0;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 
 /* Footer greeting */
