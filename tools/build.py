@@ -49,7 +49,7 @@ YELP = "https://www.yelp.com/biz/UZaMdnh_m1T_QzGbFYnDCA"
 # Google review totals shown on the home page. Update these when new reviews come in.
 GOOGLE_REVIEW_COUNT = 38
 GOOGLE_RATING = "5.0"
-# Christmas theme: string lights, falling snowflakes, holiday wording and colors
+# Christmas theme: string lights, falling snow, holiday wording and colors
 # across the whole site. Set to False after the holidays and rebuild to switch
 # it all off.
 HOLIDAY = True
@@ -531,6 +531,7 @@ def page(path, title, description, body, crumbs=None, extra_schema=None, page_ty
 <script type="application/ld+json">{schema}</script>
 </head>
 <body{' class="holiday"' if HOLIDAY else ""}>
+{SNOW if HOLIDAY else ""}
 {header(r, path)}
 <main id="main">
 {'<div class="xmas-lights-top">' + LIGHTS + '</div>' if HOLIDAY else ""}
@@ -541,8 +542,6 @@ def page(path, title, description, body, crumbs=None, extra_schema=None, page_ty
 </body>
 </html>
 """
-    if HOLIDAY:
-        doc = _re.sub(r'(<section class="(?:hero|section section--dark)\b[^"]*"[^>]*>|<footer class="site-footer">)', lambda m: m.group(1) + SNOW, doc)
     out_dir = os.path.join(OUT, path)
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w") as f:
