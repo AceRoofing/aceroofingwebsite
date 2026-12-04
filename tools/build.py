@@ -46,6 +46,9 @@ TIKTOK = "https://www.tiktok.com/@aceroofing_tx"
 GOOGLE_REVIEW = "https://g.page/r/CesZdLbluRmFEBM/review"
 GOOGLE_PROFILE = "https://share.google/4EwnpAEGTyQGLZKcK"
 YELP = "https://www.yelp.com/biz/UZaMdnh_m1T_QzGbFYnDCA"
+# Google review totals shown on the home page. Update these when new reviews come in.
+GOOGLE_REVIEW_COUNT = 38
+GOOGLE_RATING = "5.0"
 BBB = "https://www.bbb.org/us/tx/cross-roads/profile/roofing-contractors/ace-roofing-and-construction-llc-0875-91341020"
 
 
@@ -651,11 +654,50 @@ def gallery_html(items, cls="gallery"):
     return f'<div class="{cls}">{"".join(out)}</div>'
 
 
-def testimonial(quote, city):
+def testimonial(quote, name, source="Google review"):
     return (
-        f'<figure class="testimonial">'
-        f"<blockquote>{e(quote)}</blockquote><figcaption>{e(city)}</figcaption></figure>"
+        f'<figure class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>'
+        f"<blockquote>{e(quote)}</blockquote><figcaption>{e(name)} &middot; {e(source)}</figcaption></figure>"
     )
+
+
+# Real Google reviews (wording kept as written; "…" marks trimmed text).
+REVIEW_JOHN = ("Noel put together a team that discovered 3 linings below the shingles… they also found a vent that a "
+               "previous contractor must have broken off and, instead of replacing it, just covered the hole with lining "
+               "and laid the roofing over it. I was impressed that these folks, who could have just laid the new roof and "
+               "left, were professional enough to remove the lining, find and repair the damage, and restore the vent.")
+HOME_REVIEWS = [
+    ("I have had multiple roofers solicit us to check our roof and make up stories on the extensive damage the roof has… "
+     "Noel who was a referral via my insurance agent came by checked and said nah it will take us a few 100$ maybe to patch "
+     "some issues up, nothing extensive… I sleep better knowing I can rely on Noel when I need to get an honest assessment.",
+     "Kranthi K."),
+    ("I needed a roof repair quickly during the sale of my home, and Noel was able to come out immediately. He completed the "
+     "repair promptly and provided all of the documentation and detailed photos needed for my inspection report, which made "
+     "the process so much easier… His pricing was very fair, and his customer service was outstanding from start to finish.",
+     "Asha D."),
+    ("Getting a new roof has not been easier than with Ace Roofing. They educated me about my roof, showed me the damage, and "
+     "guided me through the process dealing with my insurance. The new roof looks great and better than what I had before. "
+     "Most importantly there were no surprises or headaches with my insurance company because Ace engaged them professionally.",
+     "Sean B."),
+    ("I chose Ace Roofing because Noel was very professional and took the time to explain the whole process for our roof "
+     "replacement claim. When we discovered a leak in our roof, Noel sent out a crew to tarp our roof minutes after we got "
+     "off the phone.",
+     "Efrain H."),
+    ("I called Noel from a FB referral and found him to be extremely knowledgeable and honest. He explained that my leak was "
+     "minor and he could repair it… Noel did not try to upsell me and was honest about the minor damage… I have finally found "
+     "an honest roofer who is all about making his customers happy and building a great reputation.",
+     "Yvonne P."),
+    ("Noel and his team were great to work with from start to finish. Noel was up front and honest regarding damage. His "
+     "construction team was efficient and finished our roof in a single day. Highly recommend this company!",
+     "Lisa J."),
+]
+
+
+def google_rating_line():
+    return (f'<p class="center review-links" style="font-size:1.1rem;margin:0 0 30px">'
+            f'<span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> '
+            f'<strong>{GOOGLE_RATING}</strong> from <a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener">'
+            f'{GOOGLE_REVIEW_COUNT} Google reviews</a></p>')
 
 
 def paras(*ps):
@@ -798,8 +840,7 @@ def home_body(r):
     <div>
       {rimg(img("Screenshot+2023-10-25+9.22.04+AM-1920w.png"), "Aerial view of a Dallas-Fort Worth home with a new roof by ACE Roofing", sizes="(max-width: 960px) 100vw, 570px", cls="rounded", w=1200, h=800, widths=(480, 768, 1140))}
       <div class="testimonials" style="grid-template-columns:1fr;margin-top:30px">
-        {testimonial("Ace Roofing has been an absolute pleasure to work with. Their professionalism, attention to detail and customer service is commendable. I am very satisfied with their roof repair service for my business and would highly recommend them to others.", "McKinney")}
-        {testimonial("Our experience with Ace Roofing was exceptional. The team was highly skilled, efficient, and courteous. They addressed all our questions, gave us regular updates on their progress, and made sure that we were satisfied with the outcome.", "Plano")}
+        {testimonial(REVIEW_JOHN, "John")}
       </div>
     </div>
     <div class="prose">
@@ -841,11 +882,9 @@ def home_body(r):
       <img class="spade-divider" src="{SPADES_ROW}" alt="" style="width:200px" width="200" height="38">
       <h2>Why People Believe In Us!</h2>
     </div>
+    {google_rating_line()}
     <div class="testimonials">
-      {testimonial("Ace Roofing has been my go-to roofing company ever since they installed the roof for my home. Whenever I needed a roof inspection after a storm, they always treated me and my family with respect. I highly recommend them for all your roofing needs.", "Frisco")}
-      {testimonial("I had a wonderful experience with Ace Roofing. Their team was knowledgeable, hardworking, and took great care to ensure that my roof was installed correctly. They left the job site clean and tidy. I am very impressed with their service.", "Murphy")}
-      {testimonial("I needed storm damage repair for my roof and Ace Roofing was there to help me from start to finish. Their roofers were prompt, helpful, and incredibly meticulous when it came to doing repairs and installing new shingles.", "Allen")}
-      {testimonial("These guys are nothing but great. I had an issue with roof leaks so I decided to call and ask for an estimate. They did not take advantage of my situation and instead they explained to me my problem and what was the best way to fix it without going over budget.", "Sachse")}
+      {"".join(testimonial(q, n) for q, n in HOME_REVIEWS)}
     </div>
     <p class="center" style="margin-top:36px">Had work done by ACE? <a class="btn" href="{GOOGLE_REVIEW}" target="_blank" rel="noopener">Leave Us A Google Review</a></p>
     <p class="center review-links">See more reviews on {review_links()}</p>
