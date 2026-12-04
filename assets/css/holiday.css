@@ -66,3 +66,9 @@
   .xmas-snow{display:none}
   .xmas-lights::before,.xmas-lights::after{animation:none}
 }
+
+/* Keep the snow off the inspection form. The photo header around the form
+   normally walls its contents into its own layer, which would trap the form
+   under the snow; on headers that hold the form, the photo and its dark tint
+   go to the page's back layer instead so the form can sit above the snow. */
+.holiday .hero:has(.form-card){isolation:auto;background-color:transparent}
