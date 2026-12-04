@@ -803,20 +803,17 @@ def home_body(r):
   {rimg(img("Screenshot+2023-10-25+9.18.25+AM-1920w.png"), "Aerial view of a Dallas-Fort Worth home roof", cls="hero__bg", priority=True, sizes=HERO_SIZES, widths=HERO_WIDTHS)}
   <div class="container">
     <div>
-      {'<p class="holiday-pill">Merry Christmas, Dallas-Fort Worth!</p>' if HOLIDAY else ""}
-      <p class="hero__tagline">Don&rsquo;t Gamble Your Roof, Bet on ACE</p>
+      {'<p class="holiday-pill">Merry Christmas, Dallas-Fort Worth!</p>' if HOLIDAY else '<p class="hero__tagline">Don&rsquo;t Gamble Your Roof, Bet on ACE</p>'}
       <h1><span class="gold">Family-Owned Roofing Contractor</span> in Denton County &amp; Dallas-Fort Worth</h1>
       <ul class="hero__list">
         <li>Free Roof Inspections</li>
-        <li>Roof Tune-Ups, Leaks &amp; Small Repairs</li>
-        <li>Roof Replacement &amp; Storm Damage</li>
-        <li>24/7 Emergency Storm &amp; Leak Service</li>
+        <li>Repairs, Replacements &amp; Storm Damage</li>
+        <li>24/7 Emergency Leak Service</li>
       </ul>
       <div class="hero__actions">
         <a class="btn" href="{r}contact/">Get A Free Inspection</a>
         <a class="btn btn--outline" href="tel:{PHONE}">{PHONE_DISPLAY}</a>
       </div>
-      <p class="hero__sms">Not sure what you need? <a href="{SMS}">Text us a photo</a>.</p>
     </div>
     {inspection_form()}
   </div>
