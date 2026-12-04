@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Christmas theme. Loaded only when HOLIDAY = True in tools/build.py, which
+   also adds class="holiday" to <body>, the light strings and the snow layer.
+   ========================================================================== */
+.holiday{--holly:#b3122e;--holly-dark:#8e0c22;--pine:#0b3d2a;--font-script:"Great Vibes","Brush Script MT",cursive}
+
+/* Top bar: evergreen instead of black */
+.holiday .topbar{background:var(--pine)}
+
+/* C9-style string lights. The bulbs are one drawing that repeats; two glow
+   layers take turns so alternate bulbs twinkle. */
+.xmas-lights{position:relative;height:40px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cpath d='M0 3Q30 17 60 3T120 3' fill='none' stroke='%231d2b1f' stroke-width='2'/%3E%3Crect x='12.5' y='8.5' width='5' height='6' rx='1' fill='%232f3a2f'/%3E%3Cpath d='M10 14.0C9 23.0 13.5 30.0 15 33.0C16.5 30.0 21 23.0 20 14.0Z' fill='%23ff3b3b'/%3E%3Cellipse cx='13' cy='19.0' rx='1.4' ry='3.2' fill='%23fff' opacity='.55'/%3E%3Crect x='42.5' y='8.5' width='5' height='6' rx='1' fill='%232f3a2f'/%3E%3Cpath d='M40 14.0C39 23.0 43.5 30.0 45 33.0C46.5 30.0 51 23.0 50 14.0Z' fill='%23ffcc33'/%3E%3Cellipse cx='43' cy='19.0' rx='1.4' ry='3.2' fill='%23fff' opacity='.55'/%3E%3Crect x='72.5' y='8.5' width='5' height='6' rx='1' fill='%232f3a2f'/%3E%3Cpath d='M70 14.0C69 23.0 73.5 30.0 75 33.0C76.5 30.0 81 23.0 80 14.0Z' fill='%232ee07a'/%3E%3Cellipse cx='73' cy='19.0' rx='1.4' ry='3.2' fill='%23fff' opacity='.55'/%3E%3Crect x='102.5' y='8.5' width='5' height='6' rx='1' fill='%232f3a2f'/%3E%3Cpath d='M100 14.0C99 23.0 103.5 30.0 105 33.0C106.5 30.0 111 23.0 110 14.0Z' fill='%234aa8ff'/%3E%3Cellipse cx='103' cy='19.0' rx='1.4' ry='3.2' fill='%23fff' opacity='.55'/%3E%3C/svg%3E") 0 0/120px 40px repeat-x}
+.xmas-lights::before,.xmas-lights::after{content:"";position:absolute;inset:0;background-size:120px 40px;background-repeat:repeat-x}
+.xmas-lights::before{background-image:
+    radial-gradient(16px 16px at 15px 23px,rgba(255,59,59,.8),transparent),
+    radial-gradient(16px 16px at 75px 23px,rgba(46,224,122,.75),transparent);
+  animation:xmas-twinkle 1.6s steps(1,end) infinite}
+.xmas-lights::after{background-image:
+    radial-gradient(16px 16px at 45px 23px,rgba(255,204,51,.8),transparent),
+    radial-gradient(16px 16px at 105px 23px,rgba(74,168,255,.75),transparent);
+  animation:xmas-twinkle 1.6s steps(1,end) -.8s infinite}
+@keyframes xmas-twinkle{0%{opacity:1}50%{opacity:.12}100%{opacity:1}}
+.site-header .xmas-lights{position:absolute;left:0;right:0;top:100%;margin-top:-3px}
+.site-footer .xmas-lights{background-color:var(--black)}
+
+/* Falling snowflakes over the whole page. Three layers (small, medium, large
+   flakes) fall at different speeds and sway side to side. They sit behind the
+   header and never block clicks. */
+.xmas-snow{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;left:-40px;right:-40px;bottom:0;background-repeat:repeat;will-change:transform}
+.xmas-snow i:nth-child(1){top:-280px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='280' viewBox='0 0 240 280'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath id='r' d='M0 0V-10M0-6.2l-3-3M0-6.2l3-3M0-3l-2-2M0-3l2-2'/%3E%3Cuse href='%23r' transform='rotate(60)'/%3E%3Cuse href='%23r' transform='rotate(120)'/%3E%3Cuse href='%23r' transform='rotate(180)'/%3E%3Cuse href='%23r' transform='rotate(240)'/%3E%3Cuse href='%23r' transform='rotate(300)'/%3E%3C/g%3E%3Cg id='f' fill='none' stroke-linecap='round'%3E%3Cuse href='%23a' stroke='%2356789e' stroke-opacity='.4' stroke-width='3.4'/%3E%3Cuse href='%23a' stroke='%23fff' stroke-width='1.7'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' opacity='0.8' transform='translate(30 40) rotate(10) scale(0.38)'/%3E%3Cuse href='%23f' opacity='0.7' transform='translate(150 20) rotate(25) scale(0.32)'/%3E%3Cuse href='%23f' opacity='0.85' transform='translate(200 130) rotate(5) scale(0.4)'/%3E%3Cuse href='%23f' opacity='0.75' transform='translate(90 170) rotate(40) scale(0.34)'/%3E%3Cuse href='%23f' opacity='0.8' transform='translate(20 240) rotate(15) scale(0.36)'/%3E%3Cuse href='%23f' opacity='0.65' transform='translate(170 250) rotate(30) scale(0.3)'/%3E%3C/svg%3E");background-size:240px 280px;
+  animation:xmas-fall-s 17s linear infinite,xmas-sway 6s ease-in-out infinite alternate}
+.xmas-snow i:nth-child(2){top:-400px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='400' viewBox='0 0 360 400'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath id='r' d='M0 0V-10M0-6.2l-3-3M0-6.2l3-3M0-3l-2-2M0-3l2-2'/%3E%3Cuse href='%23r' transform='rotate(60)'/%3E%3Cuse href='%23r' transform='rotate(120)'/%3E%3Cuse href='%23r' transform='rotate(180)'/%3E%3Cuse href='%23r' transform='rotate(240)'/%3E%3Cuse href='%23r' transform='rotate(300)'/%3E%3C/g%3E%3Cg id='f' fill='none' stroke-linecap='round'%3E%3Cuse href='%23a' stroke='%2356789e' stroke-opacity='.4' stroke-width='3.4'/%3E%3Cuse href='%23a' stroke='%23fff' stroke-width='1.7'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' opacity='0.9' transform='translate(60 70) rotate(0) scale(0.7)'/%3E%3Cuse href='%23f' opacity='0.85' transform='translate(250 150) rotate(20) scale(0.62)'/%3E%3Cuse href='%23f' opacity='0.9' transform='translate(140 300) rotate(35) scale(0.75)'/%3E%3Cuse href='%23f' opacity='0.8' transform='translate(330 360) rotate(10) scale(0.55)'/%3E%3C/svg%3E");background-size:360px 400px;
+  animation:xmas-fall-m 16s linear infinite,xmas-sway 7.5s ease-in-out -2s infinite alternate}
+.xmas-snow i:nth-child(3){top:-600px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='600' viewBox='0 0 560 600'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath id='r' d='M0 0V-10M0-6.2l-3-3M0-6.2l3-3M0-3l-2-2M0-3l2-2'/%3E%3Cuse href='%23r' transform='rotate(60)'/%3E%3Cuse href='%23r' transform='rotate(120)'/%3E%3Cuse href='%23r' transform='rotate(180)'/%3E%3Cuse href='%23r' transform='rotate(240)'/%3E%3Cuse href='%23r' transform='rotate(300)'/%3E%3C/g%3E%3Cg id='f' fill='none' stroke-linecap='round'%3E%3Cuse href='%23a' stroke='%2356789e' stroke-opacity='.4' stroke-width='3.4'/%3E%3Cuse href='%23a' stroke='%23fff' stroke-width='1.7'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' opacity='0.9' transform='translate(120 140) rotate(15) scale(1.15)'/%3E%3Cuse href='%23f' opacity='0.85' transform='translate(420 420) rotate(0) scale(1.3)'/%3E%3C/svg%3E");background-size:560px 600px;
+  animation:xmas-fall-l 15s linear infinite,xmas-sway 9s ease-in-out -4s infinite alternate}
+@keyframes xmas-fall-s{from{transform:translateY(0)}to{transform:translateY(280px)}}
+@keyframes xmas-fall-m{from{transform:translateY(0)}to{transform:translateY(400px)}}
+@keyframes xmas-fall-l{from{transform:translateY(0)}to{transform:translateY(600px)}}
+@keyframes xmas-sway{from{translate:-18px 0}to{translate:18px 0}}
+
+/* "Merry Christmas" greeting above the home page headline */
+.holiday-pill{display:inline-flex;align-items:center;gap:12px;margin:0 0 14px;font-family:var(--font-script);font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.1;color:var(--white)}
+.holiday-pill::before,.holiday-pill::after{content:"";flex:0 0 26px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Crect x='10' y='2' width='6' height='5' rx='1' fill='%23ddb03a'/%3E%3Ccircle cx='13' cy='18' r='11' fill='%23b3122e'/%3E%3Cpath d='M3 16h20M2.6 20h20.8' stroke='%23ddb03a' stroke-width='1.6'/%3E%3Ccircle cx='9' cy='13' r='2.4' fill='%23fff' opacity='.5'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Gift bow on the inspection form */
+.holiday .form-card{position:relative;z-index:95;border-top-color:var(--holly)}
+.holiday .form-card::before{content:"";position:absolute;top:-34px;left:50%;width:92px;height:62px;transform:translateX(-50%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 62'%3E%3Cpath d='M44 34 30 60l-6-6-8 2 20-26zM48 34l14 26 6-6 8 2-20-26z' fill='%238e0c22'/%3E%3Cpath d='M46 30C34 6 6 2 8 20c1 12 22 14 38 10z' fill='%23b3122e'/%3E%3Cpath d='M46 30c12-24 40-28 38-10-1 12-22 14-38 10z' fill='%23b3122e'/%3E%3Cpath d='M44 27C34 12 16 10 15 19c0 6 14 9 29 8zM48 27c10-15 28-17 29-8 0 6-14 9-29 8z' fill='%238e0c22' opacity='.55'/%3E%3Crect x='38' y='22' width='16' height='16' rx='5' fill='%23d81b3c'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.holiday .form-card h2,.holiday .form-card h3{margin-top:10px}
+
+/* Call-to-action band: holly red with a faint candy-cane stripe */
+.holiday .cta-band{background:repeating-linear-gradient(135deg,var(--holly) 0 26px,#a70f2a 26px 52px);color:var(--white)}
+.holiday .cta-band h2{color:var(--white);max-width:680px}
+.holiday .cta-band__sms,.holiday .cta-band__sms a{color:#ffe6a3}
+.cta-band__sub{margin:8px 0 0;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#ffe6a3}
+
+/* Footer greeting */
+.holiday-greeting{margin:0;padding:22px 24px 0;text-align:center;font-family:var(--font-script);font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.2;color:var(--gold)}
+
+@media (max-width:640px){
+  .holiday .form-card::before{width:76px;height:52px;top:-28px}
+  .holiday-pill{gap:8px}
+  .holiday-pill::before,.holiday-pill::after{flex-basis:20px;height:24px}
+  .xmas-snow i:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .xmas-snow{display:none}
+  .xmas-lights::before,.xmas-lights::after{animation:none}
+}

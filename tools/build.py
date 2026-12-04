@@ -49,6 +49,13 @@ YELP = "https://www.yelp.com/biz/UZaMdnh_m1T_QzGbFYnDCA"
 # Google review totals shown on the home page. Update these when new reviews come in.
 GOOGLE_REVIEW_COUNT = 38
 GOOGLE_RATING = "5.0"
+# Christmas theme: string lights, falling snowflakes, holiday wording and colors
+# across the whole site. Set to False after the holidays and rebuild to switch
+# it all off.
+HOLIDAY = True
+LIGHTS = '<div class="xmas-lights" aria-hidden="true"></div>'
+SNOW = '<div class="xmas-snow" aria-hidden="true"><i></i><i></i><i></i></div>'
+
 BBB = "https://www.bbb.org/us/tx/cross-roads/profile/roofing-contractors/ace-roofing-and-construction-llc-0875-91341020"
 
 
@@ -214,7 +221,7 @@ def header(r, path):
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <div class="topbar">
   <div class="container">
-    <span class="topbar__msg">Family-Owned &bull; Free Inspections &bull; 24/7 Emergency Storm &amp; Leak Service</span>
+    <span class="topbar__msg">{"Merry Christmas from ACE &bull; " if HOLIDAY else ""}Family-Owned &bull; Free Inspections &bull; 24/7 Emergency Storm &amp; Leak Service</span>
     <a href="tel:{PHONE}">Call or Text {PHONE_DISPLAY}</a>
     <div class="topbar__social">{social_links()}</div>
   </div>
@@ -232,6 +239,7 @@ def header(r, path):
     </nav>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
   </div>
+  {LIGHTS if HOLIDAY else ""}
 </header>"""
 
 
@@ -249,6 +257,8 @@ def footer(r):
   <div class="footer-badges">
     <div class="container badges">{badges_html()}</div>
   </div>
+  {LIGHTS if HOLIDAY else ""}
+  {'<p class="holiday-greeting">Merry Christmas &amp; Happy New Year from our family to yours!</p>' if HOLIDAY else ""}
   <div class="container footer-main">
     <div>
       <img class="footer-logo" src="{sized(LOGO_WHITE, 600)}" alt="ACE Roofing &amp; Construction" loading="lazy" decoding="async" width="240" height="82">
@@ -373,6 +383,9 @@ def minify_js(js):
 
 with open(os.path.join(OUT, "assets", "css", "styles.css")) as _f:
     INLINE_CSS = minify_css(_f.read())
+if HOLIDAY:
+    with open(os.path.join(OUT, "assets", "css", "holiday.css")) as _f:
+        INLINE_CSS += minify_css(_f.read())
 with open(os.path.join(OUT, "assets", "js", "main.js")) as _f:
     INLINE_JS = minify_js(_f.read())
 
@@ -477,7 +490,8 @@ def page(path, title, description, body, crumbs=None, extra_schema=None, page_ty
     if m:
         preload = f'<link rel="preload" as="image" href="{m.group(1)}" imagesrcset="{m.group(2)}" imagesizes="{m.group(3)}" fetchpriority="high">'
 
-    fonts = "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;600&display=swap"
+    fonts = ("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;600"
+             + ("&family=Great+Vibes" if HOLIDAY else "") + "&display=swap")
     doc = f"""<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -517,7 +531,8 @@ def page(path, title, description, body, crumbs=None, extra_schema=None, page_ty
 <noscript><link rel="stylesheet" href="{fonts}"></noscript>
 <script type="application/ld+json">{schema}</script>
 </head>
-<body>
+<body{' class="holiday"' if HOLIDAY else ""}>
+{SNOW if HOLIDAY else ""}
 {header(r, path)}
 <main id="main">
 {main}
@@ -561,9 +576,13 @@ def inspection_form(heading_tag="h2"):
 
 
 def cta_band(r, text="Schedule A Free Roof Inspection Today!"):
+    heading = f"<h2>{text}</h2>"
+    if HOLIDAY:
+        sub = "" if text == "Contact Us Today!" else f'<p class="cta-band__sub">{text}</p>'
+        heading = f'<div><h2>Give Your Home the Gift of a Safe, Dry Roof This Christmas</h2>{sub}</div>'
     return f"""<section class="cta-band">
   <div class="container">
-    <h2>{text}</h2>
+    {heading}
     <div class="actions">
       <a class="btn btn--dark" href="{r}contact/">Contact Us Today!</a>
       <a class="btn btn--dark" href="tel:{PHONE}">{PHONE_DISPLAY}</a>
@@ -784,6 +803,7 @@ def home_body(r):
   {rimg(img("Screenshot+2023-10-25+9.18.25+AM-1920w.png"), "Aerial view of a Dallas-Fort Worth home roof", cls="hero__bg", priority=True, sizes=HERO_SIZES, widths=HERO_WIDTHS)}
   <div class="container">
     <div>
+      {'<p class="holiday-pill">Merry Christmas, Dallas-Fort Worth!</p>' if HOLIDAY else ""}
       <p class="hero__tagline">Don&rsquo;t Gamble Your Roof, Bet on ACE</p>
       <h1><span class="gold">Family-Owned Roofing Contractor</span> in Denton County &amp; Dallas-Fort Worth</h1>
       <ul class="hero__list">
