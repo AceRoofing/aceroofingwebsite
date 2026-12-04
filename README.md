@@ -39,7 +39,7 @@ Shared files:
 
 ## Christmas theme
 
-`HOLIDAY = True` at the top of `tools/build.py` turns on the Christmas look: C9-style string lights under the header and above the footer, falling snowflakes, a pine-green top bar, holiday greetings, a gift bow on the inspection form and a candy-stripe call-to-action band. Its styling lives in `assets/css/holiday.css`. Set `HOLIDAY = False` and rebuild to switch it all off; visitors who turn off animations in their device settings don't see the snow.
+`HOLIDAY = True` at the top of `tools/build.py` turns on the Christmas look: warm white and gold C9-style string lights under the header and above the footer, falling snowflakes, holiday greetings and wording, and small red accents (a bow on the inspection form, ornaments by the home page greeting). Its styling lives in `assets/css/holiday.css`. Set `HOLIDAY = False` and rebuild to switch it all off; visitors who turn off animations in their device settings don't see the snow.
 
 ## Making changes
 
